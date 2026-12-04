@@ -1,0 +1,24 @@
+{
+  "name": "archived-exempt-indicators",
+  "version": "0.1.0",
+  "description": "Visual notices and text for embedding on California Digital Library web pages that highlight archived content no longer maintained.",
+  "homepage": "https://github.com/cdlib/archived-exempt-indicators#readme",
+  "bugs": {
+    "url": "https://github.com/cdlib/archived-exempt-indicators/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cdlib/archived-exempt-indicators.git"
+  },
+  "license": "ISC",
+  "author": "JoelCDL",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": "~24",
+    "npm": "~11"
+  }
+}
