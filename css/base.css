@@ -1,3 +1,40 @@
-p {
-  background-color: lightgreen
+.c-archivedbanner--style1,
+.c-archivedbanner--style2,
+.c-archivedbanner--style3 {
+  --bg-light-linen: oklch(from linen calc(l - 0.02) calc(c - 0.01) h);
+  --bg-dark-gold: oklch(from gold l c calc(h - 5));
+
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-block: 1rem;
+  padding-block: 1.5rem;
+  padding-inline: var(--left-padding) 2rem;
+  background: var(--bg-color) url('data-url:../images/fa-universal-access.svg') top 1.6rem left var(--left-icon) / 2.2rem no-repeat;
+
+  p {
+    margin: unset;
+  }
+
+  strong {
+    font-weight: 650;
+  }
+}
+
+.c-archivedbanner--style1 {
+  --left-padding: 6rem;
+  --left-icon: 3rem;
+  --bg-color: var(--bg-light-linen);
+}
+
+.c-archivedbanner--style2 {
+  --left-padding: 6rem;
+  --left-icon: 3rem;
+  --bg-color: var(--bg-dark-gold);
+}
+
+.c-archivedbanner--style3 {
+  --left-padding: 4.5rem;
+  --left-icon: 1.5rem;
+  --bg-color: var(--bg-light-linen);
 }
