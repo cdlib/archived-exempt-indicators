@@ -3,7 +3,7 @@
 Plugin Name:  Archived Exempt Indicators
 Description:  Visual notices and text for embedding on California Digital Library web pages that highlight archived content no longer maintained.
 Plugin URI:   https://github.com/cdlib/archived-exempt-indicators
-Version:      0.1.0
+Version:      0.2.0
 */
 
 function add_archive_exempt_indicators_stylesheet() {
