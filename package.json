@@ -1,6 +1,6 @@
 {
   "name": "archived-exempt-indicators",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Visual notices and text for embedding on California Digital Library web pages that highlight archived content no longer maintained.",
   "homepage": "https://github.com/cdlib/archived-exempt-indicators#readme",
   "bugs": {
