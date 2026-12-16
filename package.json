@@ -13,12 +13,55 @@
   "license": "ISC",
   "author": "JoelCDL",
   "type": "commonjs",
-  "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "run-p parcel:dev watch:styles --silent",
+    "build": "run-s parcel:build lint:styles --silent",
+    "deploy": "run-s parcel:deploy --silent",
+    "prestart": "del dev",
+    "prebuild": "del dist",
+    "predeploy": "del deploy",
+    "parcel:dev": "parcel src/index.html --dist-dir dev",
+    "parcel:build": "parcel build 'css/base.css' --dist-dir dist --no-source-maps --no-cache",
+    "parcel:deploy": "parcel build src/index.html --dist-dir deploy --public-url ./ --no-source-maps --no-cache",
+    "postbuild": "bestzip dist/archived-exempt-indicators-wordpress-plugin.zip dist/css/main-ui.css wordpress-plugin.php",
+    "watch:styles": "onchange -i 'css/*.css' -- npm run lint:styles",
+    "lint:styles": "stylelint 'css/*.css'",
+    "prepare": "npm run build",
+    "update-caniuse-lite": "npx update-browserslist-db@latest"
   },
   "engines": {
     "node": "~24",
     "npm": "~11"
+  },
+  "devDependencies": {
+    "bestzip": "^4.0.5",
+    "del-cli": "^8.0.1",
+    "npm-run-all": "^4.1.5",
+    "onchange": "^7.1.0",
+    "parcel": "^2.16.4",
+    "stylelint": "^17.16.0",
+    "stylelint-config-property-sort-order-smacss": "^11.3.0",
+    "stylelint-config-standard": "^40.0.0"
+  },
+  "browserslist": [
+    "defaults"
+  ],
+  "stylelint": {
+    "defaultSeverity": "warning",
+    "extends": [
+      "stylelint-config-standard",
+      "stylelint-config-property-sort-order-smacss"
+    ],
+    "rules": {
+      "import-notation": null,
+      "max-nesting-depth": 2,
+      "no-descending-specificity": null,
+      "selector-class-pattern": [
+        "^([a-z][a-z0-9]*)(-[a-z0-9]+)*((__([a-z][a-z0-9]*)(-[a-z0-9]+)*)?(--([a-z][a-z0-9]*)(-[a-z0-9]+)*)?)$",
+        {
+          "message": "Expected class pattern to be BEM style"
+        }
+      ]
+    }
   }
 }
