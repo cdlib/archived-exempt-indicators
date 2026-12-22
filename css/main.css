@@ -1,4 +1,1 @@
-p {
-  padding: 0.5rem 2rem;
-  background: lightgreen url('data-url:npm:fa-sharp-regular/universal-access.svg') center left 0.5rem / 1rem no-repeat;
-}
+@import 'archived-banners.css';
